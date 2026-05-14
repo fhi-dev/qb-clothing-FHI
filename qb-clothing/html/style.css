@@ -1,0 +1,593 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@200;300;400;600&display=swap');
+
+/* ── CSS Variables ───────────────────────────────────────── */
+:root {
+    --accent:        #1a6ef5;
+    --accent-glow:   rgba(26, 110, 245, 0.35);
+    --accent-hover:  #3a85ff;
+    --bg-panel:      rgba(0, 0, 0, 0.0);
+    --bg-panel-alt:  rgba(0, 0, 0, 0.0);
+    --bg-btn:        rgba(26, 110, 245, 0.85);
+    --bg-muted:      rgba(255,255,255, 0.05);
+    --border:        rgba(255,255,255, 0.07);
+    --border-accent: rgba(26, 110, 245, 0.45);
+    --text-primary:  #f0f0f0;
+    --text-muted:    rgba(240,240,240, 0.45);
+    --radius-lg:     1.2vh;
+    --radius-sm:     0.5vh;
+    --font-ui:       'Rajdhani', sans-serif;
+    --font-body:     'Exo 2', sans-serif;
+    --transition:    0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+.container {
+    height: 100vh;
+}
+
+::-webkit-inner-spin-button {
+    display: none;
+}
+
+/* ── Main Panel ───────────────────────────────────────────── */
+.clothing-menu-container {
+    display: none;
+    margin-top: .5vh;
+    margin-right: 5vh;
+    position: absolute;
+    height: 99vh;
+    width: 38vh;
+    background: transparent;
+    right: -25vw;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+/* Decorative top line */
+.clothing-menu-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    border-radius: 0 0 2px 2px;
+    z-index: 10;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.clothing-menu-header {
+    position: relative;
+    height: 6vh;
+    width: 100%;
+    top: .9vh;
+    border-bottom: 1px solid var(--border);
+}
+
+.clothing-menu-header-btn {
+    position: relative;
+    height: 80%;
+    top: 3.5vh;
+    float: left;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 3.5vh;
+    transition: color var(--transition);
+}
+
+.clothing-menu-header-btn:hover {
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.selected {
+    color: var(--accent) !important;
+    text-shadow: 0 0 12px var(--accent-glow);
+}
+
+.clothing-menu-header-btn > p {
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    font-size: 1.05vh;
+    font-weight: 600;
+    letter-spacing: 0.18vh;
+    margin-bottom: -10px;
+}
+
+/* ── Camera Header ────────────────────────────────────────── */
+.clothing-menu-header-cameras {
+    position: absolute;
+    height: 5.5vh;
+    width: 102%;
+    top: -2.3vh;
+}
+
+.clothing-menu-header-camera-btn {
+    position: relative;
+    height: 55%;
+    top: 3.2vh;
+    width: 24%;
+    float: left;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 3.7vh;
+    transition: color var(--transition), text-shadow var(--transition);
+}
+
+.selected-cam {
+    color: var(--accent) !important;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.clothing-menu-header-camera-btn:hover {
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.clothing-menu-header-camera-btn > i {
+    font-size: 1.4vh;
+}
+
+/* ── Scrollable Containers (shared) ──────────────────────── */
+.clothing-menu-roomOutfits-container,
+.clothing-menu-myOutfits-container,
+.clothing-menu-character-container,
+.clothing-menu-clothing-container,
+.clothing-menu-accessoires-container,
+.clothing-menu-hair-container {
+    display: none;
+    position: absolute;
+    margin: 0 auto;
+    left: 0.3vh;
+    right: 0;
+    top: 9vh;
+    width: 92%;
+    overflow-y: scroll !important;
+}
+
+.clothing-menu-roomOutfits-container { height: 87vh; }
+.clothing-menu-myOutfits-container   { height: 77vh; }
+.clothing-menu-character-container,
+.clothing-menu-clothing-container,
+.clothing-menu-accessoires-container,
+.clothing-menu-hair-container        { height: 86vh; }
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar {
+    width: 0.4vh;
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+/* ── Outfit Option Buttons ────────────────────────────────── */
+.clothing-menu-outfit-option-button {
+    position: relative;
+    text-align: center;
+    line-height: 4.8vh;
+    width: 60%;
+    height: 40%;
+    margin: 0 auto;
+    top: 2.3vh;
+    background: var(--bg-btn);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-accent);
+    box-shadow: 0 2px 16px var(--accent-glow);
+    transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.clothing-menu-outfit-option-button:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 4px 24px var(--accent-glow);
+    transform: translateY(-1px);
+    cursor: pointer;
+}
+
+.clothing-menu-outfit-option-button > p {
+    color: var(--text-primary);
+    text-transform: uppercase;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: 0.15vh;
+    font-size: 1.05vh;
+}
+
+/* ── My Outfit Buttons ───────────────────────────────────── */
+.clothing-menu-myOutfit-option-button,
+.clothing-menu-myOutfit-option-button-remove {
+    position: absolute;
+    text-align: center;
+    line-height: 4.8vh;
+    width: 40%;
+    height: 40%;
+    top: 5.1vh;
+    background: var(--bg-btn);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-accent);
+    box-shadow: 0 2px 14px var(--accent-glow);
+    transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.clothing-menu-myOutfit-option-button       { left: 2vh; }
+.clothing-menu-myOutfit-option-button-remove { right: 2vh; }
+
+.clothing-menu-myOutfit-option-button:hover,
+.clothing-menu-myOutfit-option-button-remove:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 4px 22px var(--accent-glow);
+    transform: translateY(-1px);
+    cursor: pointer;
+}
+
+.clothing-menu-myOutfit-option-button > p,
+.clothing-menu-myOutfit-option-button-remove > p {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-family: var(--font-ui);
+    letter-spacing: 0.12vh;
+    font-size: 1.3vh;
+}
+
+/* ── Option Row ──────────────────────────────────────────── */
+.clothing-menu-option {
+    position: relative;
+    width: 100%;
+    height: 14%;
+    margin-bottom: 0.4vh;
+}
+
+.clothing-menu-option-header {
+    color: var(--text-primary);
+    padding: 0.8vh;
+    width: 100%;
+    margin-top: -0.5em;
+    margin-bottom: -15px;
+}
+
+.clothing-menu-option-header > p {
+    text-align: center;
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    font-size: 1.5vh;
+    font-weight: 600;
+    letter-spacing: 0.15vh;
+    color: var(--text-muted);
+}
+
+.clothing-menu-option-item {
+    position: relative;
+    float: left;
+    height: 50%;
+    width: 40%;
+    margin-left: 2.4vh;
+    margin-top: 2vh;
+}
+
+/* ── Variation Arrow Buttons ─────────────────────────────── */
+.clothing-menu-option-item-left,
+.clothing-menu-option-item-right {
+    position: absolute;
+    bottom: 0;
+    height: 50%;
+    width: 33%;
+    background: var(--bg-muted);
+    color: var(--text-primary);
+    text-align: center;
+    line-height: 3.6vh;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.clothing-menu-option-item-left  { left: 0; }
+.clothing-menu-option-item-right { right: 0; }
+
+.clothing-menu-option-item-left:hover,
+.clothing-menu-option-item-right:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    cursor: pointer;
+}
+
+/* ── Number Input ────────────────────────────────────────── */
+.item-number {
+    position: absolute;
+    width: 25%;
+    height: 60%;
+    top: 2.8vh;
+    left: 5vh;
+    background: none;
+    border: none;
+    text-align: center;
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.1vh;
+    letter-spacing: 0.1vh;
+    color: var(--text-primary);
+    outline: none;
+    transition: color var(--transition);
+}
+
+/* ── Option Item Header ──────────────────────────────────── */
+.clothing-menu-option-item-header {
+    position: absolute;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1vh;
+    letter-spacing: 0.12vh;
+    color: var(--text-primary);
+}
+
+.clothing-menu-option-item-header > p {
+    font-family: var(--font-ui);
+    padding: 0.2vh;
+}
+
+/* ── Bottom Action Buttons ───────────────────────────────── */
+.clothing-menu-option-buttons {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 3vh;
+}
+
+.clothing-menu-option-button {
+    position: relative;
+    float: right;
+    height: 100%;
+    width: 33.33%;
+    background: var(--bg-btn);
+    border-left: 1px solid rgba(255,255,255,0.04);
+    transition: background var(--transition), box-shadow var(--transition);
+}
+
+.clothing-menu-option-button:first-child { border-left: none; }
+
+.clothing-menu-option-button:hover {
+    background: var(--accent-hover);
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+.clothing-menu-option-button > p {
+    line-height: 3.1vh;
+    font-size: 1.25vh;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: 0.1vh;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+/* ── Save Outfit Dialog ──────────────────────────────────── */
+.clothing-menu-save-outfit-name {
+    display: none;
+    position: relative;
+    width: 30vh;
+    height: 18vh;
+    background: transparent;
+    margin: 0 auto;
+    top: 40%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-accent);
+    overflow: hidden;
+}
+
+.clothing-menu-save-outfit-name::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 15%; width: 70%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.clothing-menu-save-outfit-name-buttons {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 17%;
+    display: flex;
+}
+
+.clothing-menu-save-outfit-name-button {
+    flex: 1;
+    background: var(--bg-btn);
+    text-align: center;
+    line-height: 3vh;
+    border-top: 1px solid var(--border-accent);
+    transition: background var(--transition);
+}
+
+.clothing-menu-save-outfit-name-button + .clothing-menu-save-outfit-name-button {
+    border-left: 1px solid rgba(255,255,255,0.06);
+}
+
+.clothing-menu-save-outfit-name-button:hover {
+    background: var(--accent-hover);
+    cursor: pointer;
+}
+
+.clothing-menu-save-outfit-name-button > p {
+    font-family: var(--font-ui);
+    font-size: 1.15vh;
+    font-weight: 600;
+    letter-spacing: 0.12vh;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.clothing-menu-save-outfit-name-header {
+    position: relative;
+    width: 100%;
+    height: 20%;
+    text-align: center;
+    line-height: 5vh;
+}
+
+.clothing-menu-save-outfit-name-header > p {
+    font-family: var(--font-ui);
+    font-size: 1.75vh;
+    font-weight: 700;
+    letter-spacing: 0.15vh;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+/* ── Outfit Name Input ───────────────────────────────────── */
+#outfit-name {
+    position: absolute;
+    margin: 0 auto;
+    left: 0; right: 0;
+    bottom: 40%;
+    background: rgba(255,255,255, 0.06);
+    border: 1px solid var(--border);
+    outline: none;
+    width: 64%;
+    height: 27%;
+    text-align: center;
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 1.7vh;
+    font-weight: 600;
+    letter-spacing: 0.12vh;
+    text-transform: uppercase;
+}
+
+#outfit-name:focus {
+    border-color: var(--border-accent);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+#outfit-name::placeholder {
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    font-size: 1.5vh;
+    letter-spacing: 0.1vh;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+/* ── Camera Change Buttons ───────────────────────────────── */
+.change-camera-buttons {
+    display: none;
+    position: absolute;
+    margin: 0 auto;
+    left: 0; right: 0;
+    height: 7vh;
+    width: 20vh;
+}
+
+.change-camera-button {
+    position: relative;
+    height: 80%;
+    width: 50%;
+    float: left;
+    background: transparent;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.change-camera-button:hover {
+    background: var(--accent);
+    border-color: transparent;
+    cursor: pointer;
+}
+
+.change-camera-button > i {
+    font-size: 3vh;
+    color: var(--text-primary);
+    line-height: 5.5vh;
+}
+
+.change-camera-footer {
+    position: absolute;
+    bottom: 0;
+    text-align: center;
+    width: 100%;
+    height: 20%;
+    background: var(--accent);
+    line-height: 1.5vh;
+    border-bottom-left-radius: .8vh;
+    border-bottom-right-radius: .8vh;
+}
+
+.change-camera-footer > p {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.8vh;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    letter-spacing: 0.12vh;
+}
+
+/* ── Range Slider ────────────────────────────────────────── */
+.slidecontainer {
+    width: 100%;
+}
+
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    left: 0 !important;
+    top: 1.5em !important;
+    width: 100%;
+    height: 3px;
+    background: rgba(255,255,255,0.12);
+    outline: none;
+    opacity: 0.75;
+    transition: opacity var(--transition);
+    border-radius: 2px;
+}
+
+.slider:hover {
+    opacity: 1;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent-glow);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+    box-shadow: 0 0 14px var(--accent-glow);
+}
+
+/* ── FaceMix Labels ──────────────────────────────────────── */
+.facemix-labels {
+    display: block;
+}
+
+.facemix-label-left,
+.facemix-label-right {
+    font-size: xx-small;
+    position: absolute;
+    text-transform: uppercase;
+    letter-spacing: 0.1vh;
+    color: var(--text-muted);
+    bottom: 0;
+    font-family: var(--font-ui);
+    font-weight: 500;
+}
+
+.facemix-label-left  { left: 0; }
+.facemix-label-right { right: 0; }
